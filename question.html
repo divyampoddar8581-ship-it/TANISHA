@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Question 💞</title>
+
+<style>
+body{
+    height:100vh;
+    margin:0;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    font-family:'Segoe UI', sans-serif;
+}
+
+/* Card animation */
+.container{
+    background:#fff0f5;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(255,105,180,0.4);
+    animation: fadeInUp 1.5s ease;
+    z-index:5;
+}
+
+/* Heartbeat effect */
+h1{
+    color:#d63384;
+    animation: heartbeat 2s infinite;
+}
+
+button{
+    padding:12px 30px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    margin:10px;
+    cursor:pointer;
+}
+
+#yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+#no{
+    background:#ff85a2;
+    color:white;
+    position:absolute;
+}
+
+/* Floating background hearts */
+.bg-heart{
+    position:absolute;
+    bottom:-20px;
+    opacity:0.5;
+    animation: floatUp linear infinite;
+}
+
+/* Animations */
+@keyframes heartbeat{
+    0%{ transform:scale(1); }
+    25%{ transform:scale(1.05); }
+    50%{ transform:scale(1); }
+    75%{ transform:scale(1.05); }
+    100%{ transform:scale(1); }
+}
+
+@keyframes fadeInUp{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+        opacity:0;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will you be my girlfriend? 💖</h1>
+    <button id="yes" onclick="goNext()">Yes 💕</button>
+    <button id="no" onmouseover="moveNo()">No 💔</button>
+</div>
+
+<!-- Background music (continues) -->
+<audio id="bgMusic" loop autoplay>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* Resume music */
+window.onload = () => {
+    if (localStorage.getItem("musicPlaying") === "yes") {
+        const music = document.getElementById("bgMusic");
+        music.volume = 0.35;
+        music.play();
+    }
+};
+
+/* No button movement */
+function moveNo(){
+    const noBtn = document.getElementById("no");
+    noBtn.style.left = Math.random()*80 + "vw";
+    noBtn.style.top = Math.random()*80 + "vh";
+}
+
+/* Go to response page */
+function goNext(){
+    window.location.href = "response.html";
+}
+
+/* Floating hearts */
+const hearts = ["💗","💖","💕"];
+
+function createBgHeart(){
+    const h = document.createElement("div");
+    h.className = "bg-heart";
+    h.innerText = hearts[Math.floor(Math.random()*hearts.length)];
+    h.style.left = Math.random()*100 + "vw";
+    h.style.fontSize = (12 + Math.random()*18) + "px";
+    h.style.animationDuration = (7 + Math.random()*5) + "s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),12000);
+}
+
+setInterval(createBgHeart,700);
+</script>
+
+</body>
+</html>
+

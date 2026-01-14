@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Yay 💗</title>
+
+<style>
+body{
+    height:100vh;
+    margin:0;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle, #ffe6f0, #f7c6d9);
+    font-family:'Segoe UI', sans-serif;
+}
+
+.card{
+    background:rgba(255,255,255,0.85);
+    padding:55px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 0 40px rgba(255,182,193,0.6);
+    z-index:5;
+}
+
+h1{
+    color:#e75480;
+}
+
+.heart{
+    position:absolute;
+    bottom:-20px;
+    animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+        opacity:0;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Yay! 💖</h1>
+    <p>I knew it 🌷<br>This means a lot to me ✨</p>
+</div>
+
+<audio id="bgMusic" loop autoplay>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+window.onload = () => {
+    if (localStorage.getItem("musicPlaying") === "yes") {
+        const music = document.getElementById("bgMusic");
+        music.volume = 0.35;
+        music.play();
+    }
+};
+
+const hearts = ["💗","💖","💕","💞"];
+
+function createHeart(){
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerText = hearts[Math.floor(Math.random()*hearts.length)];
+    h.style.left = Math.random()*100 + "vw";
+    h.style.fontSize = (14 + Math.random()*20) + "px";
+    h.style.animationDuration = (6 + Math.random()*5) + "s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),11000);
+}
+
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
+
